@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA X</title>
+<style>
+body{margin:0;background:#06101f;color:white;font-family:Arial;text-align:center}
+header{padding:35px 15px}
+h1{font-size:42px;color:#35baff;letter-spacing:5px}
+.orb{margin:auto;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#baf5ff,#168bdc,#111b4b);display:grid;place-items:center;font-size:40px;box-shadow:0 0 35px #168bdc}
+.panel{margin:18px;padding:20px;background:#10223b;border:1px solid #28608a;border-radius:18px}
+select,textarea{width:100%;padding:13px;margin:8px 0;background:#071426;color:white;border:1px solid #28608a;border-radius:10px}
+textarea{height:75px}
+button{padding:13px 24px;background:#168fd0;color:white;border:0;border-radius:10px}
+#chat{height:180px;overflow:auto;text-align:left}
+.msg{padding:12px;margin:8px;border-radius:12px;background:#173653}
+</style>
+</head>
+<body>
+<header>
+<div class="orb">X</div>
+<h1>NOVA X</h1>
+<p>Tu asistente inteligente</p>
+</header>
+<section class="panel">
+<h3>Personaliza tu NOVA</h3>
+<select><option>Voz femenina</option><option>Voz masculina</option></select>
+<select><option>Español</option><option>English</option></select>
+</section>
+<section class="panel">
+<h3>Conversación</h3>
+<div id="chat"><div class="msg">¡Hola! Soy NOVA X. Bienvenido a nuestro proyecto.</div></div>
+<textarea id="message" placeholder="Escribe aquí..."></textarea>
+<button onclick="send()">Enviar</button>
+</section>
+<section class="panel">
+<h3>Próximamente</h3>
+<p>Inteligencia artificial · Memoria · Voz · Avatar · Seguridad</p>
+</section>
+<script>
+function send(){
+let m=document.getElementById('message');
+if(!m.value.trim())return;
+let d=document.createElement('div');
+d.className='msg';
+d.textContent='Mensaje recibido: '+m.value;
+document.getElementById('chat').appendChild(d);
+m.value='';
+}
+</script>
+</body>
+</html>
