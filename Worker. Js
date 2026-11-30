@@ -1,0 +1,43 @@
+export default {
+  async fetch(request) {
+    const cors = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: cors });
+    }
+
+    const path = new URL(request.url).pathname;
+
+    if (path === "/" && request.method === "GET") {
+      return Response.json({
+        name: "NOVA X BRAIN",
+        status: "online",
+        message: "Hola, soy NOVA X. Estoy listo para comenzar."
+      }, { headers: cors });
+    }
+
+    if (path === "/chat" && request.method === "POST") {
+      try {
+        const data = await request.json();
+        const message = data.message || "";
+
+        return Response.json({
+          reply: "He recibido tu mensaje: " + message,
+          assistant: "NOVA X"
+        }, { headers: cors });
+      } catch {
+        return Response.json({
+          error: "No pude leer el mensaje."
+        }, { status: 400, headers: cors });
+      }
+    }
+
+    return Response.json({
+      error: "Ruta no encontrada"
+    }, { status: 404, headers: cors });
+  }
+};
