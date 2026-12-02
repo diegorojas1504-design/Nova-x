@@ -1,53 +1,124 @@
+HTML
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
 <title>NOVA X</title>
 <style>
-body{margin:0;background:#06101f;color:white;font-family:Arial;text-align:center}
-header{padding:35px 15px}
-h1{font-size:42px;color:#35baff;letter-spacing:5px}
-.orb{margin:auto;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#baf5ff,#168bdc,#111b4b);display:grid;place-items:center;font-size:40px;box-shadow:0 0 35px #168bdc}
-.panel{margin:18px;padding:20px;background:#10223b;border:1px solid #28608a;border-radius:18px}
-select,textarea{width:100%;padding:13px;margin:8px 0;background:#071426;color:white;border:1px solid #28608a;border-radius:10px}
-textarea{height:75px}
-button{padding:13px 24px;background:#168fd0;color:white;border:0;border-radius:10px}
-#chat{height:180px;overflow:auto;text-align:left}
-.msg{padding:12px;margin:8px;border-radius:12px;background:#173653}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b18;color:#eaf7ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+ padding:22px 18px;text-align:center;
+ border-bottom:1px solid #173653;
+}
+header h1{
+ margin:0;color:#48cfff;font-size:32px;
+ letter-spacing:7px;text-shadow:0 0 18px #168bdc;
+}
+header p{color:#8daec8;font-size:12px;letter-spacing:3px}
+main{max-width:600px;margin:auto;padding:20px}
+.core{
+ width:145px;height:145px;margin:25px auto;
+ border-radius:50%;
+ background:radial-gradient(circle,#d9ffff 0%,#38caff 15%,#0874bd 42%,#101c52 70%);
+ box-shadow:0 0 25px #168bdc,0 0 65px #075b9b;
+ animation:pulse 3s infinite;
+}
+@keyframes pulse{
+ 50%{transform:scale(1.07);box-shadow:0 0 45px #38caff,0 0 85px #075b9b}
+}
+.status{text-align:center;color:#55e6b2;font-size:13px}
+.panel{
+ background:#0c1b30;border:1px solid #19466b;
+ border-radius:17px;padding:17px;margin-top:20px;
+}
+h2{font-size:17px;color:#62d4ff;margin-top:0}
+#chat{
+ height:260px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:10px;
+}
+.msg{
+ padding:12px;border-radius:12px;
+ max-width:90%;line-height:1.5;font-size:14px;
+}
+.bot{background:#142d49;align-self:flex-start}
+.user{background:#075b91;align-self:flex-end}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{
+ min-width:0;flex:1;padding:14px;
+ border-radius:10px;border:1px solid #28608a;
+ background:#071426;color:white;font-size:15px;
+}
+button{
+ border:0;border-radius:10px;padding:13px 16px;
+ background:#087fc0;color:white;font-weight:bold;
+}
+button:active{opacity:.7}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.actions button{background:#123452;border:1px solid #28608a}
+footer{text-align:center;color:#66849f;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
 <header>
-<div class="orb">X</div>
-<h1>NOVA X</h1>
-<p>Tu asistente inteligente</p>
+ <h1>NOVA X</h1>
+ <p>INTELIGENCIA • CONEXIÓN • FUTURO</p>
 </header>
-<section class="panel">
-<h3>Personaliza tu NOVA</h3>
-<select><option>Voz femenina</option><option>Voz masculina</option></select>
-<select><option>Español</option><option>English</option></select>
-</section>
-<section class="panel">
-<h3>Conversación</h3>
-<div id="chat"><div class="msg">¡Hola! Soy NOVA X. Bienvenido a nuestro proyecto.</div></div>
-<textarea id="message" placeholder="Escribe aquí..."></textarea>
-<button onclick="send()">Enviar</button>
-</section>
-<section class="panel">
-<h3>Próximamente</h3>
-<p>Inteligencia artificial · Memoria · Voz · Avatar · Seguridad</p>
-</section>
+<main>
+ <div class="core"></div>
+ <div class="status">● SISTEMA VISUAL EN LÍNEA</div>
+
+ <section class="panel">
+  <h2>Asistente NOVA</h2>
+  <div id="chat">
+   <div class="msg bot">Hola. Soy NOVA X. Estoy aquí para ayudarte. ¿Qué vamos a crear hoy?</div>
+  </div>
+  <div class="controls">
+   <input id="message" placeholder="Escribe tu mensaje..." autocomplete="off">
+   <button onclick="sendMessage()">Enviar</button>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Centro de funciones</h2>
+  <div class="actions">
+   <button onclick="say('La función de voz estará disponible en una próxima actualización.')">Voz</button>
+   <button onclick="say('La memoria avanzada estará disponible próximamente.')">Memoria</button>
+   <button onclick="say('El centro de herramientas está en desarrollo.')">Herramientas</button>
+  </div>
+ </section>
+</main>
+<footer>NOVA X · PROYECTO EN DESARROLLO</footer>
+
 <script>
-function send(){
-let m=document.getElementById('message');
-if(!m.value.trim())return;
-let d=document.createElement('div');
-d.className='msg';
-d.textContent='Mensaje recibido: '+m.value;
-document.getElementById('chat').appendChild(d);
-m.value='';
+function say(text){
+ addMessage(text,"bot");
 }
+function addMessage(text,type){
+ const chat=document.getElementById("chat");
+ const item=document.createElement("div");
+ item.className="msg "+type;
+ item.textContent=text;
+ chat.appendChild(item);
+ chat.scrollTop=chat.scrollHeight;
+}
+function sendMessage(){
+ const input=document.getElementById("message");
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,"user");
+ input.value="";
+ addMessage("He recibido tu mensaje. Mi conexión con el motor de inteligencia artificial será el siguiente paso de NOVA X.","bot");
+}
+document.getElementById("message").addEventListener("keydown",function(e){
+ if(e.key==="Enter")sendMessage();
+});
 </script>
 </body>
 </html>
