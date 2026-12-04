@@ -108,13 +108,60 @@ function addMessage(text,type){
  chat.appendChild(item);
  chat.scrollTop=chat.scrollHeight;
 }
-function sendMessage(){
+const NOVA_API_URL = "https://nova-x-brain.diegorojas1504.workers.dev/chat";
+let sending = false;
+
+function setSending(value){
+ sending = value;
+ const button = document.querySelector(".controls button");
+ button.disabled = value;
+ button.textContent = value ? "..." : "Enviar";
+}
+
+function extractReply(data){
+ if(typeof data === "string") return data;
+ if(data && typeof data.reply === "string") return data.reply;
+ if(data && typeof data.message === "string") return data.message;
+ if(data && typeof data.output_text === "string") return data.output_text;
+ if(data && Array.isArray(data.output)){
+  return data.output.flatMap(item => (item.content || [])
+   .filter(part => part.type === "output_text" && typeof part.text === "string")
+   .map(part => part.text)).join("\\n");
+ }
+ return "";
+}
+
+async function sendMessage(){
  const input=document.getElementById("message");
  const text=input.value.trim();
- if(!text)return;
+ if(!text || sending)return;
  addMessage(text,"user");
  input.value="";
- addMessage("He recibido tu mensaje. Mi conexión con el motor de inteligencia artificial será el siguiente paso de NOVA X.","bot");
+ setSending(true);
+ const waiting=document.createElement("div");
+ waiting.className="msg bot";
+ waiting.textContent="NOVA está pensando...";
+ waiting.setAttribute("aria-live","polite");
+ document.getElementById("chat").appendChild(waiting);
+ try{
+  const response=await fetch(NOVA_API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:text})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok){
+   throw new Error(data.error || data.message || "El servidor respondió con un error ("+response.status+").");
+  }
+  const reply=extractReply(data);
+  if(!reply) throw new Error("El servidor respondió, pero no encontré el texto de NOVA.");
+  waiting.textContent=reply;
+ }catch(error){
+  waiting.textContent="No pude conectar con el motor de NOVA X. "+(error.message || "Comprueba tu conexión e inténtalo de nuevo.");
+ }finally{
+  setSending(false);
+  document.getElementById("chat").scrollTop=document.getElementById("chat").scrollHeight;
+ }
 }
 document.getElementById("message").addEventListener("keydown",function(e){
  if(e.key==="Enter")sendMessage();
