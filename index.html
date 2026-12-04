@@ -1,171 +1,41 @@
-HTML
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b18">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b18">
 <title>NOVA X</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#050b18;color:#eaf7ff;
- font-family:Arial,sans-serif;min-height:100vh;
-}
-header{
- padding:22px 18px;text-align:center;
- border-bottom:1px solid #173653;
-}
-header h1{
- margin:0;color:#48cfff;font-size:32px;
- letter-spacing:7px;text-shadow:0 0 18px #168bdc;
-}
-header p{color:#8daec8;font-size:12px;letter-spacing:3px}
-main{max-width:600px;margin:auto;padding:20px}
-.core{
- width:145px;height:145px;margin:25px auto;
- border-radius:50%;
- background:radial-gradient(circle,#d9ffff 0%,#38caff 15%,#0874bd 42%,#101c52 70%);
- box-shadow:0 0 25px #168bdc,0 0 65px #075b9b;
- animation:pulse 3s infinite;
-}
-@keyframes pulse{
- 50%{transform:scale(1.07);box-shadow:0 0 45px #38caff,0 0 85px #075b9b}
-}
-.status{text-align:center;color:#55e6b2;font-size:13px}
-.panel{
- background:#0c1b30;border:1px solid #19466b;
- border-radius:17px;padding:17px;margin-top:20px;
-}
-h2{font-size:17px;color:#62d4ff;margin-top:0}
-#chat{
- height:260px;overflow-y:auto;
- display:flex;flex-direction:column;gap:10px;
-}
-.msg{
- padding:12px;border-radius:12px;
- max-width:90%;line-height:1.5;font-size:14px;
-}
-.bot{background:#142d49;align-self:flex-start}
-.user{background:#075b91;align-self:flex-end}
-.controls{display:flex;gap:8px;margin-top:12px}
-input{
- min-width:0;flex:1;padding:14px;
- border-radius:10px;border:1px solid #28608a;
- background:#071426;color:white;font-size:15px;
-}
-button{
- border:0;border-radius:10px;padding:13px 16px;
- background:#087fc0;color:white;font-weight:bold;
-}
-button:active{opacity:.7}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.actions button{background:#123452;border:1px solid #28608a}
-footer{text-align:center;color:#66849f;font-size:11px;padding:25px}
-</style>
-</head>
-<body>
-<header>
- <h1>NOVA X</h1>
- <p>INTELIGENCIA • CONEXIÓN • FUTURO</p>
-</header>
-<main>
- <div class="core"></div>
- <div class="status">● SISTEMA VISUAL EN LÍNEA</div>
-
- <section class="panel">
-  <h2>Asistente NOVA</h2>
-  <div id="chat">
-   <div class="msg bot">Hola. Soy NOVA X. Estoy aquí para ayudarte. ¿Qué vamos a crear hoy?</div>
-  </div>
-  <div class="controls">
-   <input id="message" placeholder="Escribe tu mensaje..." autocomplete="off">
-   <button onclick="sendMessage()">Enviar</button>
-  </div>
- </section>
-
- <section class="panel">
-  <h2>Centro de funciones</h2>
-  <div class="actions">
-   <button onclick="say('La función de voz estará disponible en una próxima actualización.')">Voz</button>
-   <button onclick="say('La memoria avanzada estará disponible próximamente.')">Memoria</button>
-   <button onclick="say('El centro de herramientas está en desarrollo.')">Herramientas</button>
-  </div>
- </section>
-</main>
-<footer>NOVA X · PROYECTO EN DESARROLLO</footer>
-
+*{box-sizing:border-box}body{margin:0;background:#050b18;color:#eaf7ff;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:22px 18px;text-align:center;border-bottom:1px solid #173653}header h1{margin:0;color:#48cfff;font-size:32px;letter-spacing:7px;text-shadow:0 0 18px #168bdc}header p{color:#8daec8;font-size:12px;letter-spacing:3px}
+main{max-width:600px;margin:auto;padding:20px}.core{width:145px;height:145px;margin:25px auto;border-radius:50%;background:radial-gradient(circle,#d9ffff 0%,#38caff 15%,#0874bd 42%,#101c52 70%);box-shadow:0 0 25px #168bdc,0 0 65px #075b9b;animation:pulse 3s infinite}@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 45px #38caff,0 0 85px #075b9b}}
+.status{text-align:center;color:#55e6b2;font-size:13px}.panel{background:#0c1b30;border:1px solid #19466b;border-radius:17px;padding:17px;margin-top:20px}h2{font-size:17px;color:#62d4ff;margin-top:0}
+#chat{height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}.msg{padding:12px;border-radius:12px;max-width:90%;line-height:1.5;font-size:14px;white-space:pre-wrap}.bot{background:#142d49;align-self:flex-start}.user{background:#075b91;align-self:flex-end}
+.controls{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;padding:14px;border-radius:10px;border:1px solid #28608a;background:#071426;color:white;font-size:15px}button{border:0;border-radius:10px;padding:13px 16px;background:#087fc0;color:white;font-weight:bold}button:disabled{opacity:.5}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{background:#123452;border:1px solid #28608a}.subpanel{margin-top:14px;padding-top:12px;border-top:1px solid #19466b}footer{text-align:center;color:#66849f;font-size:11px;padding:25px}
+</style></head>
+<body><header><h1>NOVA X</h1><p>INTELIGENCIA • CONEXIÓN • FUTURO</p></header>
+<main><div class="core"></div><div class="status">● SISTEMA VISUAL EN LÍNEA</div>
+<section class="panel"><h2>Asistente NOVA</h2><div id="chat"><div class="msg bot">Hola. Soy NOVA X. Estoy aquí para ayudarte. ¿Qué vamos a crear hoy?</div></div>
+<div class="controls"><input id="message" placeholder="Escribe tu mensaje..." autocomplete="off"><button id="sendButton" onclick="sendMessage()">Enviar</button></div></section>
+<section class="panel"><h2>Centro de funciones</h2><div class="actions">
+<button id="voiceButton" onclick="toggleVoice()">🎙️ Voz: activar</button><button onclick="toggleMemory()">🧠 Memoria</button><button onclick="toggleTools()">🛠️ Herramientas</button>
+</div><p id="featureStatus" style="color:#8daec8;font-size:13px;margin-bottom:0">Voz, memoria local y herramientas rápidas.</p>
+<div id="memoryPanel" class="subpanel" hidden><h2>Memoria de NOVA</h2><p style="font-size:13px;color:#a9c5dc">Notas guardadas en este navegador. No se envían al servidor.</p><div class="controls"><input id="memoryInput" placeholder="Escribe una nota para recordar"><button onclick="saveMemory()">Guardar</button></div><div id="memoryList"></div></div>
+<div id="toolsPanel" class="subpanel" hidden><h2>Herramientas rápidas</h2><div class="actions"><button onclick="showDate()">Fecha y hora</button><button onclick="focusCalculator()">Calculadora</button></div><div class="controls"><input id="calcInput" placeholder="Ejemplo: (25*4)+10"><button onclick="calculate()">Calcular</button></div></div>
+</section></main><footer>NOVA X · PROYECTO EN DESARROLLO</footer>
 <script>
-function say(text){
- addMessage(text,"bot");
-}
-function addMessage(text,type){
- const chat=document.getElementById("chat");
- const item=document.createElement("div");
- item.className="msg "+type;
- item.textContent=text;
- chat.appendChild(item);
- chat.scrollTop=chat.scrollHeight;
-}
-const NOVA_API_URL = "https://nova-x-brain.diegorojas1504.workers.dev/chat";
-let sending = false;
-
-function setSending(value){
- sending = value;
- const button = document.querySelector(".controls button");
- button.disabled = value;
- button.textContent = value ? "..." : "Enviar";
-}
-
-function extractReply(data){
- if(typeof data === "string") return data;
- if(data && typeof data.reply === "string") return data.reply;
- if(data && typeof data.message === "string") return data.message;
- if(data && typeof data.output_text === "string") return data.output_text;
- if(data && Array.isArray(data.output)){
-  return data.output.flatMap(item => (item.content || [])
-   .filter(part => part.type === "output_text" && typeof part.text === "string")
-   .map(part => part.text)).join("\\n");
- }
- return "";
-}
-
-async function sendMessage(){
- const input=document.getElementById("message");
- const text=input.value.trim();
- if(!text || sending)return;
- addMessage(text,"user");
- input.value="";
- setSending(true);
- const waiting=document.createElement("div");
- waiting.className="msg bot";
- waiting.textContent="NOVA está pensando...";
- waiting.setAttribute("aria-live","polite");
- document.getElementById("chat").appendChild(waiting);
- try{
-  const response=await fetch(NOVA_API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:text})
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok){
-   throw new Error(data.error || data.message || "El servidor respondió con un error ("+response.status+").");
-  }
-  const reply=extractReply(data);
-  if(!reply) throw new Error("El servidor respondió, pero no encontré el texto de NOVA.");
-  waiting.textContent=reply;
- }catch(error){
-  waiting.textContent="No pude conectar con el motor de NOVA X. "+(error.message || "Comprueba tu conexión e inténtalo de nuevo.");
- }finally{
-  setSending(false);
-  document.getElementById("chat").scrollTop=document.getElementById("chat").scrollHeight;
- }
-}
-document.getElementById("message").addEventListener("keydown",function(e){
- if(e.key==="Enter")sendMessage();
-});
-</script>
-</body>
-</html>
+const NOVA_API_URL="https://nova-x-brain.diegorojas1504.workers.dev/chat";
+let sending=false,voiceEnabled=false;
+function addMessage(text,type){const chat=document.getElementById("chat");const item=document.createElement("div");item.className="msg "+type;item.textContent=text;chat.appendChild(item);chat.scrollTop=chat.scrollHeight;if(type==="bot")speak(text)}
+function speak(text){if(!voiceEnabled||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="es-CO";u.rate=1;window.speechSynthesis.speak(u)}
+function toggleVoice(){if(!("speechSynthesis"in window)){document.getElementById("featureStatus").textContent="Tu navegador no admite lectura en voz alta.";return}voiceEnabled=!voiceEnabled;document.getElementById("voiceButton").textContent=voiceEnabled?"🔊 Voz: activada":"🎙️ Voz: activar";document.getElementById("featureStatus").textContent=voiceEnabled?"NOVA leerá sus respuestas en voz alta.":"Voz desactivada.";if(voiceEnabled)speak("Hola. Soy NOVA X. La voz está activada.")}
+function getMemory(){try{return JSON.parse(localStorage.getItem("nova_x_memory")||"[]")}catch(e){return []}}
+function toggleMemory(){const p=document.getElementById("memoryPanel");p.hidden=!p.hidden;document.getElementById("toolsPanel").hidden=true;renderMemory()}
+function saveMemory(){const input=document.getElementById("memoryInput"),value=input.value.trim();if(!value)return;const notes=getMemory();notes.unshift({text:value,date:new Date().toLocaleString("es-CO")});localStorage.setItem("nova_x_memory",JSON.stringify(notes.slice(0,50)));input.value="";renderMemory()}
+function renderMemory(){const list=document.getElementById("memoryList");list.textContent="";getMemory().forEach((note,index)=>{const row=document.createElement("div");row.style.cssText="padding:9px;margin-top:8px;background:#142d49;border-radius:9px;font-size:13px";const t=document.createElement("div");t.textContent=note.text;const d=document.createElement("small");d.style.color="#8daec8";d.textContent=note.date;const b=document.createElement("button");b.textContent="Eliminar";b.style.marginLeft="8px";b.onclick=()=>{const n=getMemory();n.splice(index,1);localStorage.setItem("nova_x_memory",JSON.stringify(n));renderMemory()};row.append(t,d,b);list.appendChild(row)});if(!list.children.length)list.textContent="Aún no hay notas guardadas."}
+function toggleTools(){const p=document.getElementById("toolsPanel");p.hidden=!p.hidden;document.getElementById("memoryPanel").hidden=true}
+function showDate(){addMessage("Fecha y hora: "+new Date().toLocaleString("es-CO"),"bot")}
+function focusCalculator(){document.getElementById("calcInput").focus()}
+function calculate(){const input=document.getElementById("calcInput"),expr=input.value.trim();if(!/^[0-9+*/().%\s-]+$/.test(expr)){addMessage("Solo se permiten operaciones matemáticas básicas.","bot");return}try{const result=Function('"use strict";return ('+expr+')')();if(typeof result!=="number"||!Number.isFinite(result))throw Error();addMessage("Resultado: "+result,"bot")}catch(e){addMessage("No pude interpretar esa operación.","bot")}}
+function extractReply(data){if(typeof data==="string")return data;if(data&&typeof data.reply==="string")return data.reply;if(data&&typeof data.message==="string")return data.message;if(data&&typeof data.output_text==="string")return data.output_text;if(data&&Array.isArray(data.output)){return data.output.flatMap(x=>(x.content||[]).filter(y=>y.type==="output_text"&&typeof y.text==="string").map(y=>y.text)).join("\n")}return ""}
+async function sendMessage(){const input=document.getElementById("message"),text=input.value.trim();if(!text||sending)return;addMessage(text,"user");input.value="";sending=true;const button=document.getElementById("sendButton");button.disabled=true;button.textContent="...";const waiting=document.createElement("div");waiting.className="msg bot";waiting.textContent="NOVA está pensando...";document.getElementById("chat").appendChild(waiting);try{const response=await fetch(NOVA_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text})});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error||data.message||"Error del servidor: "+response.status);const reply=extractReply(data);if(!reply)throw Error("El servidor no devolvió una respuesta reconocible.");waiting.textContent=reply;speak(reply)}catch(e){waiting.textContent="No pude conectar con el motor de NOVA X: "+e.message}finally{sending=false;button.disabled=false;button.textContent="Enviar";document.getElementById("chat").scrollTop=document.getElementById("chat").scrollHeight}}
+document.getElementById("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
+</script></body></html>
