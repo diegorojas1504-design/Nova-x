@@ -1,43 +1,96 @@
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Content-Type": "application/json; charset=utf-8"
+};
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: cors });
+}
+
 export default {
-  async fetch(request) {
-    const cors = {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
-    };
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+    const url = new URL(request.url);
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { headers: cors });
+    if (url.pathname === "/" && request.method === "GET") {
+      return json({ name: "NOVA X BRAIN", status: "online", features: ["AI responses", "live web search", "conversation context"] });
     }
 
-    const path = new URL(request.url).pathname;
-
-    if (path === "/" && request.method === "GET") {
-      return Response.json({
-        name: "NOVA X BRAIN",
-        status: "online",
-        message: "Hola, soy NOVA X. Estoy listo para comenzar."
-      }, { headers: cors });
+    if (url.pathname !== "/chat" || request.method !== "POST") {
+      return json({ error: "Ruta no encontrada" }, 404);
     }
 
-    if (path === "/chat" && request.method === "POST") {
-      try {
-        const data = await request.json();
-        const message = data.message || "";
+    if (!env.OPENAI_API_KEY) return json({ error: "Falta configurar OPENAI_API_KEY en los secretos del Worker." }, 503);
 
-        return Response.json({
-          reply: "He recibido tu mensaje: " + message,
-          assistant: "NOVA X"
-        }, { headers: cors });
-      } catch {
-        return Response.json({
-          error: "No pude leer el mensaje."
-        }, { status: 400, headers: cors });
+    try {
+      const body = await request.json();
+      const message = typeof body.message === "string" ? body.message.trim() : "";
+      if (!message) return json({ error: "Escribe un mensaje para NOVA." }, 400);
+      if (message.length > 12000) return json({ error: "El mensaje es demasiado largo. Máximo 12.000 caracteres." }, 413);
+
+      const input = [{
+        role: "system",
+        content: "Eres NOVA X, un asistente de inteligencia artificial útil, honesto, cálido y preciso. Responde en el idioma del usuario, normalmente español. Ayuda a razonar, explicar, crear y resolver problemas. Cuando la pregunta requiera información reciente, busca en Internet usando la herramienta web_search y cita las fuentes con enlaces claros. No afirmes que has aprendido permanentemente ni que te has entrenado con una conversación: solo puedes usar el contexto disponible. Distingue hechos, incertidumbre y opiniones. Nunca reveles secretos ni solicites claves privadas."
+      }, {
+        role: "user",
+        content: message
+      }];
+
+      const payload = {
+        model: "gpt-5.4",
+        instructions: "Mantén una conversación natural y útil como NOVA X.",
+        input,
+        tools: [{ type: "web_search", search_context_size: "medium" }],
+        tool_choice: "auto",
+        max_output_tokens: 1200
+      };
+
+      if (typeof body.previous_response_id === "string" && body.previous_response_id.length < 200) {
+        payload.previous_response_id = body.previous_response_id;
       }
-    }
 
-    return Response.json({
-      error: "Ruta no encontrada"
-    }, { status: 404, headers: cors });
+      const apiResponse = await fetch("https://api.openai.com/v1/responses", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + env.OPENAI_API_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await apiResponse.json();
+      if (!apiResponse.ok) {
+        return json({ error: result.error?.message || "El motor de IA no pudo procesar la solicitud." }, apiResponse.status);
+      }
+
+      const reply = (result.output || []).flatMap(item =>
+        item.type === "message" ? (item.content || [])
+          .filter(part => part.type === "output_text")
+          .map(part => part.text) : []
+      ).join("\n").trim();
+
+      if (!reply) return json({ error: "El motor no devolvió texto. Inténtalo de nuevo." }, 502);
+
+      const citations = (result.output || []).flatMap(item =>
+        item.type === "message" ? (item.content || []).flatMap(part =>
+          (part.annotations || []).filter(a => a.type === "url_citation").map(a => ({
+            title: a.title || a.url,
+            url: a.url
+          }))
+        ) : []
+      );
+
+      return json({
+        reply,
+        response_id: result.id || null,
+        citations: citations.slice(0, 8),
+        web_search_used: (result.output || []).some(item => item.type === "web_search_call"),
+        assistant: "NOVA X"
+      });
+    } catch (error) {
+      return json({ error: "No pude procesar el mensaje. " + (error.message || "Error inesperado.") }, 500);
+    }
   }
 };
